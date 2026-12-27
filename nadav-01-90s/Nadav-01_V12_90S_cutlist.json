@@ -1,0 +1,323 @@
+{
+ "film": "Nadav-01",
+ "duration": 89.92,
+ "k": 1.06,
+ "segments": [
+  {
+   "type": "keep",
+   "v0": 2.4,
+   "v1": 5.5,
+   "n0": 0.0,
+   "n1p": 3.0645283018867926
+  },
+  {
+   "type": "cover",
+   "v0": 14.05,
+   "v1": 21.05,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_stat.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 3.0645283018867926,
+   "n1p": 9.668301886792452
+  },
+  {
+   "type": "cover",
+   "v0": 27.6,
+   "v1": 27.8,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_stat.mp4",
+     "ss": 6.604
+    }
+   ],
+   "n0": 9.668301886792452,
+   "n1p": 9.85698113207547
+  },
+  {
+   "type": "keep",
+   "v0": 27.8,
+   "v1": 36.62,
+   "n0": 9.85698113207547,
+   "n1p": 18.177735849056596
+  },
+  {
+   "type": "cover",
+   "v0": 36.62,
+   "v1": 43.4,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_man_sailboat_sunflare_8917077.mp4",
+     "ss": 1.0,
+     "len": 2.9
+    },
+    {
+     "file": "footage/px_boy_bat_golden_5101881.mp4",
+     "ss": 1.0,
+     "len": 1.7
+    },
+    {
+     "file": "footage/px_baseballs_gloves_macro_5182643.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 18.177735849056596,
+   "n1p": 24.573962264150936
+  },
+  {
+   "type": "keep",
+   "v0": 43.4,
+   "v1": 49.4,
+   "n0": 24.573962264150936,
+   "n1p": 30.2643396226415
+  },
+  {
+   "type": "cover",
+   "v0": 55.1,
+   "v1": 60.95,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_boy_pitch_golden_5101877.mp4",
+     "ss": 1.0,
+     "len": 2.5
+    },
+    {
+     "file": "footage/px_granddad_boy_walk_back_7844320.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 30.2643396226415,
+   "n1p": 35.7832075471698
+  },
+  {
+   "type": "cover",
+   "v0": 60.95,
+   "v1": 63.5,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_station_concourse_walk_7252144.mp4",
+     "ss": 2.5
+    }
+   ],
+   "n0": 35.7832075471698,
+   "n1p": 38.18886792452829
+  },
+  {
+   "type": "keep",
+   "v0": 63.5,
+   "v1": 65.9,
+   "n0": 38.18886792452829,
+   "n1p": 40.45301886792452
+  },
+  {
+   "type": "cover",
+   "v0": 65.9,
+   "v1": 69.15,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_empty_bench_golden_15232585.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 40.45301886792452,
+   "n1p": 43.51905660377358
+  },
+  {
+   "type": "keep",
+   "v0": 69.15,
+   "v1": 71.2,
+   "n0": 43.51905660377358,
+   "n1p": 45.45301886792452
+  },
+  {
+   "type": "cover",
+   "v0": 71.2,
+   "v1": 75.25,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_station_platform_walk_7251012.mp4",
+     "ss": 1.5,
+     "len": 1.75
+    },
+    {
+     "file": "footage/px_granddad_boy_sit_water_8918275.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 45.45301886792452,
+   "n1p": 49.27377358490565
+  },
+  {
+   "type": "gap",
+   "dur": 1.45,
+   "shots": [
+    {
+     "file": "footage/px_granddad_boy_foreheads_8925162.mp4",
+     "ss": 4.2
+    }
+   ],
+   "n0": 49.27377358490565,
+   "n1p": 50.72377358490565
+  },
+  {
+   "type": "cover",
+   "v0": 84.55,
+   "v1": 90.49,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_lockup.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 50.72377358490565,
+   "n1p": 56.32754716981131
+  },
+  {
+   "type": "cover",
+   "v0": 90.49,
+   "v1": 96.75,
+   "captions": true,
+   "shots": [
+    {
+     "file": "broll/f2_crowd_6620254.mp4",
+     "ss": 3,
+     "len": 3.3
+    },
+    {
+     "file": "footage/px_granddad_boy_fishing_8918146.mp4",
+     "ss": 2.0
+    }
+   ],
+   "n0": 56.32754716981131,
+   "n1p": 62.75320754716981
+  },
+  {
+   "type": "cover",
+   "v0": 96.75,
+   "v1": 103.85,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/lla_dna_helix_blue_34.mp4",
+     "ss": 1.0,
+     "len": 1.45
+    },
+    {
+     "file": "footage/lla_cells_teal_a137.mp4",
+     "ss": 1.0,
+     "len": 1.45
+    },
+    {
+     "file": "footage/lla_berries_topdown_29.mp4",
+     "ss": 1.0,
+     "len": 0.85
+    },
+    {
+     "file": "footage/lla_trx_couple_mountain_6.mp4",
+     "ss": 2.0,
+     "len": 0.75
+    },
+    {
+     "file": "broll/px_sleep_7556216.mp4",
+     "ss": 1,
+     "len": 0.75
+    },
+    {
+     "file": "footage/lla_jogger_silver_lowangle_49.mp4",
+     "ss": 2.0,
+     "len": 0.6
+    },
+    {
+     "file": "broll/f2_dinner_wide_6185236.mp4",
+     "ss": 1
+    }
+   ],
+   "n0": 62.75320754716981,
+   "n1p": 69.45132075471697
+  },
+  {
+   "type": "gap",
+   "dur": 1.955,
+   "shots": [
+    {
+     "file": "footage/px_granddad_boy_walk_front_7844319.mp4",
+     "ss": 2.0
+    }
+   ],
+   "n0": 69.45132075471697,
+   "n1p": 71.40632075471697
+  },
+  {
+   "type": "gap",
+   "dur": 3.35,
+   "shots": [
+    {
+     "file": "cards/out/n01_climax.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 71.40632075471697,
+   "n1p": 74.75632075471697
+  },
+  {
+   "type": "keep",
+   "v0": 127.0,
+   "v1": 137.78,
+   "n0": 74.75632075471697,
+   "n1p": 84.92613207547168
+  },
+  {
+   "type": "gap",
+   "dur": 5.0,
+   "shots": [
+    {
+     "file": "cards/out/n01_end.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 84.92613207547168,
+   "n1p": 89.92613207547168
+  }
+ ],
+ "music": {
+  "first_note_at_segment": 1,
+  "segs": [
+   [
+    0.18,
+    59.864
+   ],
+   [
+    77.203,
+    93.568
+   ],
+   [
+    118.584,
+    124.39
+   ]
+  ],
+  "preroll": true,
+  "end_hit": true
+ },
+ "audio": {
+  "speech_rms_db": -25.319107055664062,
+  "music_base_gain_db": -10.319107055664062,
+  "gain_min": -26.22131987002449,
+  "gain_max": -6.3191070556640625,
+  "lufs": -23.0,
+  "true_peak": -4.5,
+  "lra": 4.6,
+  "first_note": 3.0645283018867926,
+  "end_hit": 84.91952830188679
+ },
+ "sources": []
+}

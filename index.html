@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nadav and Ariel x LLA · Editor Source Boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--blue:#006EFF;--lblue:#5EB6FF;--ink:#F2F6FF;--bg:#05060A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-size:17px;line-height:1.5;padding-bottom:76px}
+header{padding:72px 6vw 44px;background:radial-gradient(1200px 500px at 20% -10%,rgba(0,110,255,.28),transparent 60%),var(--bg)}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:1.04;letter-spacing:-.01em}
+h1 span{color:var(--lblue)}
+.back{display:inline-block;margin-bottom:26px;color:#8FC2FF;text-decoration:none;font-weight:700;font-size:16px}
+.sub{margin-top:18px;font-size:19px;color:#B9C6DE;max-width:820px}
+.sub2{font-size:18px;color:#B9C6DE;max-width:900px;margin:0 0 18px}
+.tops{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.tops a{display:inline-block;padding:14px 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 8px 30px rgba(0,110,255,.35)}
+.tops a.alt{background:#101623;box-shadow:none;border:1px solid #223}
+.stats{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.chip{background:#0C1220;border:1px solid #1B2740;border-radius:14px;padding:14px 20px;font-weight:700;font-size:18px}
+.chip b{color:var(--lblue);font-size:24px;display:block}
+main{padding:30px 6vw 90px}
+h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin:54px 0 18px;padding-top:26px;border-top:1px solid #1B2740}
+main>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.row{display:grid;grid-template-columns:110px 300px 1fr 340px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #131B2C}
+.num .n{font-family:Fraunces,serif;font-size:40px;font-weight:700;color:var(--lblue);display:block}
+.num .tc{font-size:15px;color:#8FA3C4;font-weight:600;white-space:nowrap}
+.th video,.film video{width:100%;aspect-ratio:16/9;border-radius:12px;display:block;box-shadow:0 10px 34px rgba(0,0,0,.5);background:#000}
+.vt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.vt button{font:700 13px 'Hanken Grotesk',sans-serif;color:#8FA3C4;background:#0C1220;border:1px solid #1B2740;border-radius:8px;padding:6px 10px;cursor:pointer}
+.vt button.on{color:#fff;background:#12264a;border-color:#2A4A80}
+.film{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:24px;align-items:center;padding:6px 0 26px;border-bottom:1px solid #131B2C}
+.film p{color:#AFBDD6}
+.meta h3,.mat h3{font-family:Fraunces,serif;font-size:24px;font-weight:600;margin-bottom:6px}
+.meta p{color:#AFBDD6;font-size:17px}
+.meta p.src{color:#8FA3C4;font-size:15px;margin-top:6px}
+.note{display:block;margin-top:12px}
+.note span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5EB6FF;margin-bottom:6px}
+.note textarea{width:100%;min-height:62px;resize:vertical;background:#0C1220;border:1px solid #1B2740;border-radius:11px;padding:11px 13px;color:var(--ink);font:400 16px/1.45 'Hanken Grotesk',sans-serif}
+.note textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.note textarea.has{border-color:#5EB6FF;background:#0C1B33}
+.dl{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-align:center;padding:13px 16px;border-radius:11px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{background:#0055c8}
+.btn.anim{background:#0C1B33;border:1px solid #2A4A80;color:#8FC2FF}
+.btn.anim:hover{background:#12264a}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-bottom:22px}
+.mat{background:#0C1220;border:1px solid #1B2740;border-radius:14px;padding:20px}
+.mat h3{margin-bottom:14px}
+.mtab{border:1px solid #1B2740;border-radius:14px;overflow:hidden;max-width:900px}
+.mh,.mr{display:grid;grid-template-columns:190px 210px 1fr;gap:16px;padding:12px 18px}
+.mh{background:#0C1220;font-weight:700;color:#5EB6FF;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.mr{border-top:1px solid #131B2C;color:#AFBDD6}
+.mr span:first-child{color:var(--ink);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 6vw;background:rgba(5,6,10,.94);border-top:1px solid #1B2740;backdrop-filter:blur(8px);z-index:9}
+.bar span{font-weight:700;color:#5EB6FF;margin-right:8px}
+.bar button{font:700 15px 'Hanken Grotesk',sans-serif;color:#fff;background:var(--blue);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.bar button+button{background:#101623;border:1px solid #223}
+footer{padding:40px 6vw;color:#6E82A6;font-size:15px}
+@media(max-width:960px){.row{grid-template-columns:1fr;gap:14px}.num{display:flex;gap:14px;align-items:baseline}.film{grid-template-columns:1fr}.mh,.mr{grid-template-columns:1fr;gap:2px}.bar{padding:10px 4vw}.bar button{padding:9px 12px;font-size:14px}}
+</style></head><body>
+<header>
+<h1>Nadav and Ariel x LLA <span>Bar-Ilan Films</span><br>Editor Source Boards</h1>
+<p class="sub">One storyboard per film and per cut. Every beat plays as video, downloads as MP4 with its raw take, and has a note box. Raw materials sit at the bottom of each board.</p>
+<div class="stats">
+<div class="chip"><b>8</b>storyboards</div>
+<div class="chip"><b>220</b>beats</div>
+<div class="chip"><b>3 + 5</b>90 second and long cuts</div>
+</div>
+</header>
+<main>
+<h2>90 second cuts</h2>
+<div class="row">
+  <div class="num"><span class="n">01</span><span class="tc">1:29.9 · 30 beats</span></div>
+  <div class="th"><video src="films/Nadav-01_V12_90S.mp4" poster="films/Nadav-01_V12_90S.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Nadav 01 · Twelve years apart</h3><p>Prof. Nadav Davidovitch. 90 second cut, V12.</p></div>
+  <div class="dl"><a class="btn" href="nadav-01-90s/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/LLA-BarIlan_Nadav-01_V12_90S.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">02</span><span class="tc">1:29.6 · 31 beats</span></div>
+  <div class="th"><video src="films/Nadav-02_V12_90S.mp4" poster="films/Nadav-02_V12_90S.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Nadav 02 · The joke he didn&#x27;t hear</h3><p>Prof. Nadav Davidovitch. 90 second cut, V12.</p></div>
+  <div class="dl"><a class="btn" href="nadav-02-90s/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/LLA-BarIlan_Nadav-02_V12_90S.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">03</span><span class="tc">1:28.6 · 33 beats</span></div>
+  <div class="th"><video src="films/Ariel-03_V12_90S.mp4" poster="films/Ariel-03_V12_90S.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Ariel 03 · Who do you miss being?</h3><p>Dr. Ariel Pollock Star. 90 second cut, V12.</p></div>
+  <div class="dl"><a class="btn" href="ariel-03-90s/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/LLA-BarIlan_Ariel-03_V12_90S.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div>
+<h2>Full long films</h2>
+<div class="row">
+  <div class="num"><span class="n">01</span><span class="tc">2:25.3 · 27 beats</span></div>
+  <div class="th"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Nadav-01_web.mp4" poster="films/Nadav-01_V11_LONG.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Nadav 01 · Twelve years apart</h3><p>Prof. Nadav Davidovitch. Long film, V11.</p></div>
+  <div class="dl"><a class="btn" href="nadav-01-long-v11/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Nadav-01_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">02</span><span class="tc">2:16.3 · 26 beats</span></div>
+  <div class="th"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Nadav-02_web.mp4" poster="films/Nadav-02_V11_LONG.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Nadav 02 · The joke he didn&#x27;t hear</h3><p>Prof. Nadav Davidovitch. Long film, V11.</p></div>
+  <div class="dl"><a class="btn" href="nadav-02-long-v11/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Nadav-02_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">03</span><span class="tc">2:03.7 · 24 beats</span></div>
+  <div class="th"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Nadav-03_web.mp4" poster="films/Nadav-03_V11_LONG.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Nadav 03 · Who would you call on Monday?</h3><p>Prof. Nadav Davidovitch. Long film, V11.</p></div>
+  <div class="dl"><a class="btn" href="nadav-03-long-v11/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Nadav-03_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">04</span><span class="tc">2:04.5 · 24 beats</span></div>
+  <div class="th"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Ariel-02_web.mp4" poster="films/Ariel-02_V11_LONG.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Ariel 02 · Someone noticed I was there</h3><p>Dr. Ariel Pollock Star. Long film, V11.</p></div>
+  <div class="dl"><a class="btn" href="ariel-02-long-v11/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Ariel-02_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div><div class="row">
+  <div class="num"><span class="n">05</span><span class="tc">2:02.4 · 25 beats</span></div>
+  <div class="th"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Ariel-03_web.mp4" poster="films/Ariel-03_V11_LONG.jpg" preload="none" controls playsinline></video></div>
+  <div class="meta"><h3>Ariel 03 · Who do you miss being?</h3><p>Dr. Ariel Pollock Star. Long film, V11.</p></div>
+  <div class="dl"><a class="btn" href="ariel-03-long-v11/">Open the storyboard</a><a class="btn anim" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Ariel-03_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a></div>
+</div>
+</main>
+<div class="bar"><span id="cnt">0 notes</span><button type="button" id="cp">Copy notes from all films</button><button type="button" id="dn">Download notes</button></div>
+<footer>Longevity Life Academy with Bar-Ilan University · editor source boards</footer>
+<script>window.BOARD=null;(function(){
+var B=window.BOARD,P='eb:';
+function all(){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(P)===0){try{var v=JSON.parse(localStorage.getItem(k));if(v&&v.v&&v.v.trim())o.push(v)}catch(e){}}}
+ o.sort(function(a,b){return (a.b+a.n).localeCompare(b.b+b.n)});return o}
+function mine(){return all().filter(function(v){return !B||v.id===B.id})}
+function txt(){var o=mine(),cur='',s='';o.forEach(function(v){if(v.b!==cur){cur=v.b;s+=(s?'\n':'')+cur+'\n'+Array(cur.length+1).join('=')+'\n'}s+='Beat '+v.n+' | '+v.tc+' | '+v.h+'\n'+v.v.trim()+'\n\n'});return s||'No notes yet.'}
+function cnt(){var n=mine().length,c=document.getElementById('cnt');if(c)c.textContent=n+(n===1?' note':' notes')}
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o},1600)}
+function copy(s,b){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){flash(b,'Copied')},function(){fb(s,b)})}else fb(s,b)}
+function fb(s,b){var t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');flash(b,'Copied')}catch(e){}document.body.removeChild(t)}
+if(B){
+ var inc={};try{var m=location.hash.match(/n=([^&]+)/);if(m)inc=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}
+ document.querySelectorAll('.row[data-n]').forEach(function(r){
+  var n=r.dataset.n,k=P+B.id+':'+n,ta=r.querySelector('textarea');
+  function save(){var v=ta.value;if(v.trim())localStorage.setItem(k,JSON.stringify({id:B.id,b:B.name,n:n,tc:r.dataset.tc,h:r.dataset.h,v:v}));else localStorage.removeItem(k);ta.classList.toggle('has',!!v.trim());cnt()}
+  try{var s=JSON.parse(localStorage.getItem(k)||'null');if(s&&s.v)ta.value=s.v}catch(e){}
+  if(inc[n]&&!ta.value.trim()){ta.value=inc[n];save()}
+  ta.classList.toggle('has',!!ta.value.trim());ta.addEventListener('input',save);
+  var v=r.querySelector('video');
+  r.querySelectorAll('.vt button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('.vt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');v.removeAttribute('poster');v.src=b.dataset.s;v.play().catch(function(){})})});
+ });
+ var ln=document.getElementById('ln');if(ln)ln.addEventListener('click',function(){var o={};mine().forEach(function(v){o[v.n]=v.v});var h=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_');copy(location.href.split('#')[0]+'#n='+h,ln)});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.6});document.querySelectorAll('.row video').forEach(function(v){io.observe(v)})}
+}
+document.getElementById('cp').addEventListener('click',function(){copy(txt(),this)});
+document.getElementById('dn').addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'text/plain'}));a.download=(B?B.id:'all-films')+'-notes.txt';document.body.appendChild(a);a.click();document.body.removeChild(a)});
+cnt();
+})();
+</script></body></html>

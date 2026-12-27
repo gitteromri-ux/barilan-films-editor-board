@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ariel 02 x LLA · V11 Long Film · Editor Source Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--blue:#006EFF;--lblue:#5EB6FF;--ink:#F2F6FF;--bg:#05060A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-size:17px;line-height:1.5;padding-bottom:76px}
+header{padding:72px 6vw 44px;background:radial-gradient(1200px 500px at 20% -10%,rgba(0,110,255,.28),transparent 60%),var(--bg)}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:1.04;letter-spacing:-.01em}
+h1 span{color:var(--lblue)}
+.back{display:inline-block;margin-bottom:26px;color:#8FC2FF;text-decoration:none;font-weight:700;font-size:16px}
+.sub{margin-top:18px;font-size:19px;color:#B9C6DE;max-width:820px}
+.sub2{font-size:18px;color:#B9C6DE;max-width:900px;margin:0 0 18px}
+.tops{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.tops a{display:inline-block;padding:14px 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 8px 30px rgba(0,110,255,.35)}
+.tops a.alt{background:#101623;box-shadow:none;border:1px solid #223}
+.stats{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.chip{background:#0C1220;border:1px solid #1B2740;border-radius:14px;padding:14px 20px;font-weight:700;font-size:18px}
+.chip b{color:var(--lblue);font-size:24px;display:block}
+main{padding:30px 6vw 90px}
+h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin:54px 0 18px;padding-top:26px;border-top:1px solid #1B2740}
+main>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.row{display:grid;grid-template-columns:110px 300px 1fr 340px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #131B2C}
+.num .n{font-family:Fraunces,serif;font-size:40px;font-weight:700;color:var(--lblue);display:block}
+.num .tc{font-size:15px;color:#8FA3C4;font-weight:600;white-space:nowrap}
+.th video,.film video{width:100%;aspect-ratio:16/9;border-radius:12px;display:block;box-shadow:0 10px 34px rgba(0,0,0,.5);background:#000}
+.vt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.vt button{font:700 13px 'Hanken Grotesk',sans-serif;color:#8FA3C4;background:#0C1220;border:1px solid #1B2740;border-radius:8px;padding:6px 10px;cursor:pointer}
+.vt button.on{color:#fff;background:#12264a;border-color:#2A4A80}
+.film{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:24px;align-items:center;padding:6px 0 26px;border-bottom:1px solid #131B2C}
+.film p{color:#AFBDD6}
+.meta h3,.mat h3{font-family:Fraunces,serif;font-size:24px;font-weight:600;margin-bottom:6px}
+.meta p{color:#AFBDD6;font-size:17px}
+.meta p.src{color:#8FA3C4;font-size:15px;margin-top:6px}
+.note{display:block;margin-top:12px}
+.note span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5EB6FF;margin-bottom:6px}
+.note textarea{width:100%;min-height:62px;resize:vertical;background:#0C1220;border:1px solid #1B2740;border-radius:11px;padding:11px 13px;color:var(--ink);font:400 16px/1.45 'Hanken Grotesk',sans-serif}
+.note textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.note textarea.has{border-color:#5EB6FF;background:#0C1B33}
+.dl{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-align:center;padding:13px 16px;border-radius:11px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{background:#0055c8}
+.btn.anim{background:#0C1B33;border:1px solid #2A4A80;color:#8FC2FF}
+.btn.anim:hover{background:#12264a}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-bottom:22px}
+.mat{background:#0C1220;border:1px solid #1B2740;border-radius:14px;padding:20px}
+.mat h3{margin-bottom:14px}
+.mtab{border:1px solid #1B2740;border-radius:14px;overflow:hidden;max-width:900px}
+.mh,.mr{display:grid;grid-template-columns:190px 210px 1fr;gap:16px;padding:12px 18px}
+.mh{background:#0C1220;font-weight:700;color:#5EB6FF;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.mr{border-top:1px solid #131B2C;color:#AFBDD6}
+.mr span:first-child{color:var(--ink);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 6vw;background:rgba(5,6,10,.94);border-top:1px solid #1B2740;backdrop-filter:blur(8px);z-index:9}
+.bar span{font-weight:700;color:#5EB6FF;margin-right:8px}
+.bar button{font:700 15px 'Hanken Grotesk',sans-serif;color:#fff;background:var(--blue);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.bar button+button{background:#101623;border:1px solid #223}
+footer{padding:40px 6vw;color:#6E82A6;font-size:15px}
+@media(max-width:960px){.row{grid-template-columns:1fr;gap:14px}.num{display:flex;gap:14px;align-items:baseline}.film{grid-template-columns:1fr}.mh,.mr{grid-template-columns:1fr;gap:2px}.bar{padding:10px 4vw}.bar button{padding:9px 12px;font-size:14px}}
+</style></head><body>
+<header>
+<a class="back" href="../">&#8592;&nbsp;All films</a>
+<h1>Ariel 02 x LLA <span>V11 Long Film</span><br>Editor Source Board</h1>
+<p class="sub">&ldquo;Someone noticed I was there&rdquo; with Dr. Ariel Pollock Star. Every storyboard beat below plays the exact take as it sits in the film and downloads as MP4, with the raw take of the same words beside it. One to one with the delivered film.</p>
+<div class="tops">
+<a href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Ariel-02_broadcast.mp4" download>&#8595;&nbsp;Final film · V11 Long Film MP4</a>
+<a class="alt" href="Ariel-02_V11_LONG.srt" download>&#8595;&nbsp;Captions · SRT</a>
+<a class="alt" href="#music">Music and audio</a>
+<a class="alt" href="#raw">Raw materials</a>
+</div>
+<div class="stats">
+<div class="chip"><b>24</b>beats</div>
+<div class="chip"><b>2:04.5</b>runtime</div>
+<div class="chip"><b>67</b>MP4 takes on this page</div>
+</div>
+</header>
+<main>
+<h2 id="board">Storyboard, beat by beat</h2>
+<div class="film"><video src="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Ariel-02_web.mp4" poster="../films/Ariel-02_V11_LONG.jpg" preload="none" controls playsinline></video><p>The full film. Each beat below is cut from it at the timecodes shown.</p></div>
+<div class="row" id="b01" data-n="01" data-tc="0:00.0 to 0:02.2" data-h="Opening lockup · LLA and Bar-Ilan logos">
+  <div class="num"><span class="n">01</span><span class="tc">0:00.0 · 0:02.2</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a01.mp4" poster="../c/ariel-02-long-v11/p01.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a01.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b01.mp4">Caption-free</button></div></div>
+  <div class="meta"><h3>Opening lockup · LLA and Bar-Ilan logos</h3><p>No voice in this beat.</p><p class="src">Film time 0:00.0 to 0:02.2. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 01"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a01.mp4" download="Ariel-02_V11_LONG_beat01_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (2.2s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b01.mp4" download="Ariel-02_V11_LONG_beat01_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (2.2s)</a></div>
+</div><div class="row" id="b02" data-n="02" data-tc="0:02.2 to 0:06.5" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">02</span><span class="tc">0:02.2 · 0:06.5</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a02.mp4" poster="../c/ariel-02-long-v11/p02.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a02.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b02.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r02.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;Can a group chat make you feel invisible? Imagine Luis joining&rdquo;</p><p class="src">Film time 0:02.2 to 0:06.5. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 02"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a02.mp4" download="Ariel-02_V11_LONG_beat02_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (4.3s)</a><a class="btn" href="../c/ariel-02-long-v11/r02.mp4" download="Ariel-02_V11_LONG_beat02_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (4.3s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b02.mp4" download="Ariel-02_V11_LONG_beat02_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (4.3s)</a></div>
+</div><div class="row" id="b03" data-n="03" data-tc="0:06.5 to 0:11.0" data-h="Footage · man at his laptop late at night">
+  <div class="num"><span class="n">03</span><span class="tc">0:06.5 · 0:11.0</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a03.mp4" poster="../c/ariel-02-long-v11/p03.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a03.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b03.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r03.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Footage · man at his laptop late at night</h3><p>&ldquo;an online group for family caregivers. At 11 one night, he types,&rdquo;</p><p class="src">Film time 0:06.5 to 0:11.0. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 03"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a03.mp4" download="Ariel-02_V11_LONG_beat03_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (4.5s)</a><a class="btn" href="../c/ariel-02-long-v11/r03.mp4" download="Ariel-02_V11_LONG_beat03_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (4.5s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b03.mp4" download="Ariel-02_V11_LONG_beat03_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (4.5s)</a></div>
+</div><div class="row" id="b04" data-n="04" data-tc="0:11.0 to 0:17.4" data-h="Chat mock-up · caregivers group, 11:04 PM, three hearts">
+  <div class="num"><span class="n">04</span><span class="tc">0:11.0 · 0:17.4</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a04.mp4" poster="../c/ariel-02-long-v11/p04.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a04.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b04.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r04.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Chat mock-up · caregivers group, 11:04 PM, three hearts</h3><p>&ldquo;“First week caring for Dad. Does anyone else feel lost?” He gets three hearts. By morning, the thread has moved on.&rdquo;</p><p class="src">Film time 0:11.0 to 0:17.4. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 04"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a04.mp4" download="Ariel-02_V11_LONG_beat04_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.4s)</a><a class="btn" href="../c/ariel-02-long-v11/r04.mp4" download="Ariel-02_V11_LONG_beat04_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.4s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b04.mp4" download="Ariel-02_V11_LONG_beat04_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.4s)</a></div>
+</div><div class="row" id="b05" data-n="05" data-tc="0:17.4 to 0:24.2" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">05</span><span class="tc">0:17.4 · 0:24.2</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a05.mp4" poster="../c/ariel-02-long-v11/p05.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a05.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b05.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r05.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;The World Health Organization estimates that about one in six people worldwide experience loneliness.&rdquo;</p><p class="src">Film time 0:17.4 to 0:24.2. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 05"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a05.mp4" download="Ariel-02_V11_LONG_beat05_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.8s)</a><a class="btn" href="../c/ariel-02-long-v11/r05.mp4" download="Ariel-02_V11_LONG_beat05_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.8s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b05.mp4" download="Ariel-02_V11_LONG_beat05_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.8s)</a></div>
+</div><div class="row" id="b06" data-n="06" data-tc="0:24.2 to 0:27.1" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">06</span><span class="tc">0:24.2 · 0:27.1</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a06.mp4" poster="../c/ariel-02-long-v11/p06.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a06.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b06.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r06.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;That number doesn’t tell us whether Luis is lonely.&rdquo;</p><p class="src">Film time 0:24.2 to 0:27.1. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 06"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a06.mp4" download="Ariel-02_V11_LONG_beat06_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (2.9s)</a><a class="btn" href="../c/ariel-02-long-v11/r06.mp4" download="Ariel-02_V11_LONG_beat06_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (2.9s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b06.mp4" download="Ariel-02_V11_LONG_beat06_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (2.9s)</a></div>
+</div><div class="row" id="b07" data-n="07" data-tc="0:27.1 to 0:29.7" data-h="Chat mock-up · same message at 7:12 AM, hearts only">
+  <div class="num"><span class="n">07</span><span class="tc">0:27.1 · 0:29.7</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a07.mp4" poster="../c/ariel-02-long-v11/p07.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a07.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b07.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r07.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Chat mock-up · same message at 7:12 AM, hearts only</h3><p>&ldquo;His post tells us he’s asking for a reply.&rdquo;</p><p class="src">Film time 0:27.1 to 0:29.7. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 07"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a07.mp4" download="Ariel-02_V11_LONG_beat07_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (2.6s)</a><a class="btn" href="../c/ariel-02-long-v11/r07.mp4" download="Ariel-02_V11_LONG_beat07_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (2.6s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b07.mp4" download="Ariel-02_V11_LONG_beat07_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (2.6s)</a></div>
+</div><div class="row" id="b08" data-n="08" data-tc="0:29.7 to 0:35.3" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">08</span><span class="tc">0:29.7 · 0:35.3</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a08.mp4" poster="../c/ariel-02-long-v11/p08.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a08.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b08.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r08.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;I’m Ariel Pollock Star, I’ve co-authored research on online and in-person social support.&rdquo;</p><p class="src">Film time 0:29.7 to 0:35.3. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 08"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a08.mp4" download="Ariel-02_V11_LONG_beat08_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (5.6s)</a><a class="btn" href="../c/ariel-02-long-v11/r08.mp4" download="Ariel-02_V11_LONG_beat08_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (5.6s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b08.mp4" download="Ariel-02_V11_LONG_beat08_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (5.6s)</a></div>
+</div><div class="row" id="b09" data-n="09" data-tc="0:35.3 to 0:40.7" data-h="Footage · woman smiling at her laptop">
+  <div class="num"><span class="n">09</span><span class="tc">0:35.3 · 0:40.7</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a09.mp4" poster="../c/ariel-02-long-v11/p09.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a09.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b09.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r09.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Footage · woman smiling at her laptop</h3><p>&ldquo;Imagine you run an online community. What should the welcome team learn to see and notice?&rdquo;</p><p class="src">Film time 0:35.3 to 0:40.7. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 09"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a09.mp4" download="Ariel-02_V11_LONG_beat09_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (5.4s)</a><a class="btn" href="../c/ariel-02-long-v11/r09.mp4" download="Ariel-02_V11_LONG_beat09_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (5.4s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b09.mp4" download="Ariel-02_V11_LONG_beat09_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (5.4s)</a></div>
+</div><div class="row" id="b10" data-n="10" data-tc="0:40.7 to 0:46.2" data-h="Chat mock-up · new member messages, 11:04 PM">
+  <div class="num"><span class="n">10</span><span class="tc">0:40.7 · 0:46.2</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a10.mp4" poster="../c/ariel-02-long-v11/p10.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a10.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b10.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r10.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Chat mock-up · new member messages, 11:04 PM</h3><p>&ldquo;The hearts are a gesture of kindness, but if you answer with the same heart on every post,&rdquo;</p><p class="src">Film time 0:40.7 to 0:46.2. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 10"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a10.mp4" download="Ariel-02_V11_LONG_beat10_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (5.5s)</a><a class="btn" href="../c/ariel-02-long-v11/r10.mp4" download="Ariel-02_V11_LONG_beat10_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (5.5s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b10.mp4" download="Ariel-02_V11_LONG_beat10_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (5.5s)</a></div>
+</div><div class="row" id="b11" data-n="11" data-tc="0:46.2 to 0:52.1" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">11</span><span class="tc">0:46.2 · 0:52.1</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a11.mp4" poster="../c/ariel-02-long-v11/p11.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a11.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b11.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r11.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;Luis might still wonder whether anyone read what he wrote. Now picture a member replying,&rdquo;</p><p class="src">Film time 0:46.2 to 0:52.1. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 11"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a11.mp4" download="Ariel-02_V11_LONG_beat11_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (5.9s)</a><a class="btn" href="../c/ariel-02-long-v11/r11.mp4" download="Ariel-02_V11_LONG_beat11_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (5.9s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b11.mp4" download="Ariel-02_V11_LONG_beat11_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (5.9s)</a></div>
+</div><div class="row" id="b12" data-n="12" data-tc="0:52.1 to 0:58.6" data-h="Chat mock-up · a real reply at 11:19 PM">
+  <div class="num"><span class="n">12</span><span class="tc">0:52.1 · 0:58.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a12.mp4" poster="../c/ariel-02-long-v11/p12.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a12.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b12.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r12.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Chat mock-up · a real reply at 11:19 PM</h3><p>&ldquo;“I felt lost that first week, too. What part of tomorrow are you worried about?” Then she comes back the next day and remembers his answer.&rdquo;</p><p class="src">Film time 0:52.1 to 0:58.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 12"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a12.mp4" download="Ariel-02_V11_LONG_beat12_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.5s)</a><a class="btn" href="../c/ariel-02-long-v11/r12.mp4" download="Ariel-02_V11_LONG_beat12_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.5s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b12.mp4" download="Ariel-02_V11_LONG_beat12_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.5s)</a></div>
+</div><div class="row" id="b13" data-n="13" data-tc="0:58.6 to 1:01.3" data-h="Quote card · &quot;He doesn&#x27;t have to tell his whole story again.&quot;">
+  <div class="num"><span class="n">13</span><span class="tc">0:58.6 · 1:01.3</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a13.mp4" poster="../c/ariel-02-long-v11/p13.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a13.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b13.mp4">Caption-free</button></div></div>
+  <div class="meta"><h3>Quote card · &quot;He doesn&#x27;t have to tell his whole story again.&quot;</h3><p>No voice in this beat.</p><p class="src">Film time 0:58.6 to 1:01.3. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 13"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a13.mp4" download="Ariel-02_V11_LONG_beat13_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (2.7s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b13.mp4" download="Ariel-02_V11_LONG_beat13_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (2.7s)</a></div>
+</div><div class="row" id="b14" data-n="14" data-tc="1:01.3 to 1:08.5" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">14</span><span class="tc">1:01.3 · 1:08.5</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a14.mp4" poster="../c/ariel-02-long-v11/p14.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a14.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b14.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r14.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;That’s a different experience from one on a busier thread. It’s also something you can teach without asking volunteers to play therapist.&rdquo;</p><p class="src">Film time 1:01.3 to 1:08.5. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 14"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a14.mp4" download="Ariel-02_V11_LONG_beat14_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (7.2s)</a><a class="btn" href="../c/ariel-02-long-v11/r14.mp4" download="Ariel-02_V11_LONG_beat14_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (7.2s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b14.mp4" download="Ariel-02_V11_LONG_beat14_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (7.2s)</a></div>
+</div><div class="row" id="b15" data-n="15" data-tc="1:08.5 to 1:14.6" data-h="Live lesson mock-up · Ariel teaching &quot;Three habits.&quot; part 1">
+  <div class="num"><span class="n">15</span><span class="tc">1:08.5 · 1:14.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a15.mp4" poster="../c/ariel-02-long-v11/p15.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a15.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b15.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r15.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Live lesson mock-up · Ariel teaching &quot;Three habits.&quot; part 1</h3><p>&ldquo;Read the actual message. Make room for a reply without asking for more than someone wants to share.&rdquo;</p><p class="src">Film time 1:08.5 to 1:14.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 15"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a15.mp4" download="Ariel-02_V11_LONG_beat15_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.1s)</a><a class="btn" href="../c/ariel-02-long-v11/r15.mp4" download="Ariel-02_V11_LONG_beat15_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.1s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b15.mp4" download="Ariel-02_V11_LONG_beat15_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.1s)</a></div>
+</div><div class="row" id="b16" data-n="16" data-tc="1:14.6 to 1:17.6" data-h="Live lesson mock-up · Ariel teaching &quot;Three habits.&quot; part 2">
+  <div class="num"><span class="n">16</span><span class="tc">1:14.6 · 1:17.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a16.mp4" poster="../c/ariel-02-long-v11/p16.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a16.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b16.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r16.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Live lesson mock-up · Ariel teaching &quot;Three habits.&quot; part 2</h3><p>&ldquo;And don’t mistake silence for a verdict.&rdquo;</p><p class="src">Film time 1:14.6 to 1:17.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 16"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a16.mp4" download="Ariel-02_V11_LONG_beat16_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (3.0s)</a><a class="btn" href="../c/ariel-02-long-v11/r16.mp4" download="Ariel-02_V11_LONG_beat16_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (3.0s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b16.mp4" download="Ariel-02_V11_LONG_beat16_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (3.0s)</a></div>
+</div><div class="row" id="b17" data-n="17" data-tc="1:17.6 to 1:24.4" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">17</span><span class="tc">1:17.6 · 1:24.4</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a17.mp4" poster="../c/ariel-02-long-v11/p17.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a17.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b17.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r17.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;Another member may read quietly and get what they need. Instead of counting all the reactions and calling that belonging,&rdquo;</p><p class="src">Film time 1:17.6 to 1:24.4. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 17"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a17.mp4" download="Ariel-02_V11_LONG_beat17_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.8s)</a><a class="btn" href="../c/ariel-02-long-v11/r17.mp4" download="Ariel-02_V11_LONG_beat17_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.8s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b17.mp4" download="Ariel-02_V11_LONG_beat17_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.8s)</a></div>
+</div><div class="row" id="b18" data-n="18" data-tc="1:24.4 to 1:28.6" data-h="Quote card · &quot;Did they get a response that mattered?&quot;">
+  <div class="num"><span class="n">18</span><span class="tc">1:24.4 · 1:28.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a18.mp4" poster="../c/ariel-02-long-v11/p18.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a18.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b18.mp4">Caption-free</button></div></div>
+  <div class="meta"><h3>Quote card · &quot;Did they get a response that mattered?&quot;</h3><p>No voice in this beat.</p><p class="src">Film time 1:24.4 to 1:28.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 18"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a18.mp4" download="Ariel-02_V11_LONG_beat18_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (4.2s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b18.mp4" download="Ariel-02_V11_LONG_beat18_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (4.2s)</a></div>
+</div><div class="row" id="b19" data-n="19" data-tc="1:28.6 to 1:34.9" data-h="Live lesson mock-up · &quot;Social Connection and Longevity&quot;">
+  <div class="num"><span class="n">19</span><span class="tc">1:28.6 · 1:34.9</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a19.mp4" poster="../c/ariel-02-long-v11/p19.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a19.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b19.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r19.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Live lesson mock-up · &quot;Social Connection and Longevity&quot;</h3><p>&ldquo;At Longevity Life Academy, we’ve built a course on social connection into our proposed professional certificate with Bar-Ilan.&rdquo;</p><p class="src">Film time 1:28.6 to 1:34.9. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 19"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a19.mp4" download="Ariel-02_V11_LONG_beat19_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (6.2s)</a><a class="btn" href="../c/ariel-02-long-v11/r19.mp4" download="Ariel-02_V11_LONG_beat19_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (6.2s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b19.mp4" download="Ariel-02_V11_LONG_beat19_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (6.2s)</a></div>
+</div><div class="row" id="b20" data-n="20" data-tc="1:34.9 to 1:42.6" data-h="Live lesson mock-up · &quot;From science to practice.&quot;">
+  <div class="num"><span class="n">20</span><span class="tc">1:34.9 · 1:42.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a20.mp4" poster="../c/ariel-02-long-v11/p20.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a20.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b20.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r20.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Live lesson mock-up · &quot;From science to practice.&quot;</h3><p>&ldquo;We teach you how to turn that science into a community program with a clear purpose, professional boundaries, and a way to evaluate it.&rdquo;</p><p class="src">Film time 1:34.9 to 1:42.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 20"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a20.mp4" download="Ariel-02_V11_LONG_beat20_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (7.7s)</a><a class="btn" href="../c/ariel-02-long-v11/r20.mp4" download="Ariel-02_V11_LONG_beat20_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (7.7s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b20.mp4" download="Ariel-02_V11_LONG_beat20_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (7.7s)</a></div>
+</div><div class="row" id="b21" data-n="21" data-tc="1:42.6 to 1:49.7" data-h="Certificate card · Professional Certificate">
+  <div class="num"><span class="n">21</span><span class="tc">1:42.6 · 1:49.7</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a21.mp4" poster="../c/ariel-02-long-v11/p21.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a21.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b21.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r21.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Certificate card · Professional Certificate</h3><p>&ldquo;In your capstone project, you’ll explain why the result you chose to measure matters to the people you want to reach.&rdquo;</p><p class="src">Film time 1:42.6 to 1:49.7. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 21"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a21.mp4" download="Ariel-02_V11_LONG_beat21_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (7.1s)</a><a class="btn" href="../c/ariel-02-long-v11/r21.mp4" download="Ariel-02_V11_LONG_beat21_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (7.1s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b21.mp4" download="Ariel-02_V11_LONG_beat21_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (7.1s)</a></div>
+</div><div class="row" id="b22" data-n="22" data-tc="1:49.7 to 1:56.9" data-h="Dr. Ariel Pollock Star on camera · library set">
+  <div class="num"><span class="n">22</span><span class="tc">1:49.7 · 1:56.9</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a22.mp4" poster="../c/ariel-02-long-v11/p22.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a22.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b22.mp4">Caption-free</button><button type="button" data-s="../c/ariel-02-long-v11/r22.mp4">Raw take</button></div></div>
+  <div class="meta"><h3>Dr. Ariel Pollock Star on camera · library set</h3><p>&ldquo;Join us to learn how to teach a welcome that feels like an answer. I’m Ariel, and this is Longevity Life Academy.&rdquo;</p><p class="src">Film time 1:49.7 to 1:56.9. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 22"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a22.mp4" download="Ariel-02_V11_LONG_beat22_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (7.2s)</a><a class="btn" href="../c/ariel-02-long-v11/r22.mp4" download="Ariel-02_V11_LONG_beat22_raw-take.mp4">&#8595;&nbsp;MP4 · raw take of this line (7.2s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b22.mp4" download="Ariel-02_V11_LONG_beat22_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (7.2s)</a></div>
+</div><div class="row" id="b23" data-n="23" data-tc="1:56.9 to 2:01.6" data-h="End card · certificate, &quot;Twelve months.&quot;, biu.ac.il">
+  <div class="num"><span class="n">23</span><span class="tc">1:56.9 · 2:01.6</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a23.mp4" poster="../c/ariel-02-long-v11/p23.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a23.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b23.mp4">Caption-free</button></div></div>
+  <div class="meta"><h3>End card · certificate, &quot;Twelve months.&quot;, biu.ac.il</h3><p>No voice in this beat.</p><p class="src">Film time 1:56.9 to 2:01.6. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 23"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a23.mp4" download="Ariel-02_V11_LONG_beat23_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (4.7s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b23.mp4" download="Ariel-02_V11_LONG_beat23_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (4.7s)</a></div>
+</div><div class="row" id="b24" data-n="24" data-tc="2:01.6 to 2:04.5" data-h="Closing lockup · LLA and Bar-Ilan logos">
+  <div class="num"><span class="n">24</span><span class="tc">2:01.6 · 2:04.5</span></div>
+  <div class="th"><video src="../c/ariel-02-long-v11/a24.mp4" poster="../c/ariel-02-long-v11/p24.jpg" preload="none" muted loop playsinline controls></video><div class="vt"><button type="button" data-s="../c/ariel-02-long-v11/a24.mp4" class=on>As in film</button><button type="button" data-s="../c/ariel-02-long-v11/b24.mp4">Caption-free</button></div></div>
+  <div class="meta"><h3>Closing lockup · LLA and Bar-Ilan logos</h3><p>No voice in this beat.</p><p class="src">Film time 2:01.6 to 2:04.5. Raw take and caption-free master share this timeline.</p>
+  <label class="note"><span>Note for this beat</span><textarea rows="2" placeholder="Write what to change in beat 24"></textarea></label></div>
+  <div class="dl"><a class="btn" href="../c/ariel-02-long-v11/a24.mp4" download="Ariel-02_V11_LONG_beat24_as-in-film.mp4">&#8595;&nbsp;MP4 · this beat, as in film (2.8s)</a><a class="btn anim" href="../c/ariel-02-long-v11/b24.mp4" download="Ariel-02_V11_LONG_beat24_caption-free.mp4">&#8595;&nbsp;MP4 · same beat, caption-free (2.8s)</a></div>
+</div>
+<h2 id="music">Music and audio</h2>
+<p class="sub2">One married mix: voice with a music bed underneath. The bed plays from the first frame, under the opening logos, to the last frame of the closing logos. Measured loudness of this master -14.1 LUFS, peak -1.2 dBFS. No track name or music file was delivered with the V11 films. The film master carries the full mix; there is no separate music stem. The raw take holds the clean voice on the same timeline.</p>
+<div class="tops"><a class="alt" href="Ariel-02_V11_LONG_mix.m4a" download>&#8595;&nbsp;Audio only · full mix of this cut</a><a class="alt" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/RAW_Ariel-02_voice.wav" download>&#8595;&nbsp;Voice only · raw take WAV</a></div>
+<h2 id="raw">Raw materials for download</h2>
+<p class="sub2">Full-length source files behind this cut.</p>
+<div class="mats"><div class="mat"><h3>Final film, this cut</h3><div class="dl"><a class="btn" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Ariel-02_broadcast.mp4" download>&#8595;&nbsp;MP4 · final film master</a><a class="btn anim" href="Ariel-02_V11_LONG.srt" download>&#8595;&nbsp;SRT · captions timed to this cut</a><a class="btn anim" href="Ariel-02_V11_LONG_mix.m4a" download>&#8595;&nbsp;M4A · audio only, full mix</a></div></div><div class="mat"><h3>Raw approved take, full length</h3><div class="dl"><a class="btn" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/RAW_Ariel-02_approved-take.mp4" download>&#8595;&nbsp;MP4 · Dr. Ariel Pollock Star raw take (full)</a><a class="btn anim" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/RAW_Ariel-02_voice.wav" download>&#8595;&nbsp;WAV · raw voice only</a></div></div><div class="mat"><h3>Caption-free master, full length</h3><div class="dl"><a class="btn" href="https://github.com/gitteromri-ux/barilan-films-editor-board/releases/download/sources/LLA-BarIlan_Ariel-02_V11_caption-free.mp4" download>&#8595;&nbsp;MP4 · caption-free edit, grey studio (full)</a></div></div><div class="mat"><h3>V11 long film on the library set</h3><div class="dl"><a class="btn" href="https://github.com/gitteromri-ux/nadav-films-handoff/releases/download/films-v11/LLA-BarIlan_Ariel-02_broadcast.mp4" download>&#8595;&nbsp;MP4 · V11 broadcast master</a><a class="btn anim" href="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Ariel-02_web.mp4" download>&#8595;&nbsp;MP4 · V11 web master</a><a class="btn anim" href="https://gitteromri-ux.github.io/nadav-films-handoff/films-v11/video/LLA-BarIlan_Ariel-02.srt" download>&#8595;&nbsp;SRT · V11 captions</a></div></div><div class="mat"><h3>Fonts and logos</h3><div class="dl"><a class="btn" href="../assets/fonts/PlayfairDisplay.ttf" download>&#8595;&nbsp;TTF · Playfair Display</a><a class="btn anim" href="../assets/fonts/PlayfairDisplay-Italic.ttf" download>&#8595;&nbsp;TTF · Playfair Display Italic</a><a class="btn anim" href="../assets/lla-logo.png" download>&#8595;&nbsp;PNG · Longevity Life Academy logo</a><a class="btn anim" href="../assets/biu-logo-white.png" download>&#8595;&nbsp;PNG · Bar-Ilan logo, white</a></div></div></div>
+
+</main>
+<div class="bar"><span id="cnt">0 notes</span><button type="button" id="cp">Copy all notes</button><button type="button" id="dn">Download notes</button><button type="button" id="ln">Copy link with my notes</button></div>
+<footer>Ariel 02 · V11 Long Film · Longevity Life Academy with Bar-Ilan University</footer>
+<script>window.BOARD={"id": "ariel-02-long-v11", "name": "Ariel 02 \u00b7 V11 Long Film"};(function(){
+var B=window.BOARD,P='eb:';
+function all(){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(P)===0){try{var v=JSON.parse(localStorage.getItem(k));if(v&&v.v&&v.v.trim())o.push(v)}catch(e){}}}
+ o.sort(function(a,b){return (a.b+a.n).localeCompare(b.b+b.n)});return o}
+function mine(){return all().filter(function(v){return !B||v.id===B.id})}
+function txt(){var o=mine(),cur='',s='';o.forEach(function(v){if(v.b!==cur){cur=v.b;s+=(s?'\n':'')+cur+'\n'+Array(cur.length+1).join('=')+'\n'}s+='Beat '+v.n+' | '+v.tc+' | '+v.h+'\n'+v.v.trim()+'\n\n'});return s||'No notes yet.'}
+function cnt(){var n=mine().length,c=document.getElementById('cnt');if(c)c.textContent=n+(n===1?' note':' notes')}
+function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o},1600)}
+function copy(s,b){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){flash(b,'Copied')},function(){fb(s,b)})}else fb(s,b)}
+function fb(s,b){var t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');flash(b,'Copied')}catch(e){}document.body.removeChild(t)}
+if(B){
+ var inc={};try{var m=location.hash.match(/n=([^&]+)/);if(m)inc=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){}
+ document.querySelectorAll('.row[data-n]').forEach(function(r){
+  var n=r.dataset.n,k=P+B.id+':'+n,ta=r.querySelector('textarea');
+  function save(){var v=ta.value;if(v.trim())localStorage.setItem(k,JSON.stringify({id:B.id,b:B.name,n:n,tc:r.dataset.tc,h:r.dataset.h,v:v}));else localStorage.removeItem(k);ta.classList.toggle('has',!!v.trim());cnt()}
+  try{var s=JSON.parse(localStorage.getItem(k)||'null');if(s&&s.v)ta.value=s.v}catch(e){}
+  if(inc[n]&&!ta.value.trim()){ta.value=inc[n];save()}
+  ta.classList.toggle('has',!!ta.value.trim());ta.addEventListener('input',save);
+  var v=r.querySelector('video');
+  r.querySelectorAll('.vt button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('.vt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');v.removeAttribute('poster');v.src=b.dataset.s;v.play().catch(function(){})})});
+ });
+ var ln=document.getElementById('ln');if(ln)ln.addEventListener('click',function(){var o={};mine().forEach(function(v){o[v.n]=v.v});var h=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_');copy(location.href.split('#')[0]+'#n='+h,ln)});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.6});document.querySelectorAll('.row video').forEach(function(v){io.observe(v)})}
+}
+document.getElementById('cp').addEventListener('click',function(){copy(txt(),this)});
+document.getElementById('dn').addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'text/plain'}));a.download=(B?B.id:'all-films')+'-notes.txt';document.body.appendChild(a);a.click();document.body.removeChild(a)});
+cnt();
+})();
+</script></body></html>

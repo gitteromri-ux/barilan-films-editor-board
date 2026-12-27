@@ -1,0 +1,417 @@
+{
+ "film": "Nadav-01",
+ "out": "out/LLA-BarIlan_Nadav-01_V12_90S.mp4",
+ "v11": "src/LLA-BarIlan_Nadav-01_broadcast.mp4",
+ "srt": "v11/Nadav-01.srt",
+ "k": 1.06,
+ "max_dur": 90.0,
+ "accents": [
+  "healthier life",
+  "Health 360",
+  "President-elect",
+  "one question",
+  "go together",
+  "ask him first",
+  "become difficult",
+  "distance",
+  "dignity",
+  "professional certificate",
+  "useful plan for one",
+  "six courses",
+  "teach the science",
+  "Longevity Life Academy"
+ ],
+ "dialogue_direct": [
+  {
+   "file": "build/c14_voice.wav",
+   "s0": 5.62,
+   "s1": 8.82,
+   "r": 1.086,
+   "b": 3.156
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 12.3,
+   "s1": 19.67,
+   "r": 1.086,
+   "b": -2.964
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 29.81,
+   "s1": 39.37,
+   "r": 1.087,
+   "b": -0.26
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 40.69,
+   "s1": 47.87,
+   "r": 1.084,
+   "b": 0.957
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 49.33,
+   "s1": 53.33,
+   "r": 1.083,
+   "b": 2.261
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 54.85,
+   "s1": 56.59,
+   "r": 1.086,
+   "b": 3.308
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 64.03,
+   "s1": 70.11,
+   "r": 1.086,
+   "b": 4.099
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 71.17,
+   "s1": 73.67,
+   "r": 1.083,
+   "b": 5.082
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 74.51,
+   "s1": 80.31,
+   "r": 1.087,
+   "b": 5.263
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 81.81,
+   "s1": 83.19,
+   "r": 1.074,
+   "b": 7.471
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 84.43,
+   "s1": 86.69,
+   "r": 1.079,
+   "b": 8.199
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 87.73,
+   "s1": 90.01,
+   "r": 1.082,
+   "b": 8.767
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 186.01,
+   "s1": 198.99,
+   "r": 1.086,
+   "b": 94.108
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 200.49,
+   "s1": 207.93,
+   "r": 1.085,
+   "b": 95.41
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 237.24,
+   "s1": 244.72,
+   "r": 1.088,
+   "b": 99.503
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 245.96,
+   "s1": 247.16,
+   "r": 1.083,
+   "b": 101.155
+  },
+  {
+   "file": "build/c15_voice.wav",
+   "s0": 247.94,
+   "s1": 250.12,
+   "r": 1.083,
+   "b": 101.155
+  }
+ ],
+ "segments": [
+  {
+   "type": "keep",
+   "v0": 2.4,
+   "v1": 5.5,
+   "pause_after": 0.14
+  },
+  {
+   "type": "cover",
+   "v0": 14.05,
+   "v1": 21.05,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_stat.mp4",
+     "ss": 0
+    }
+   ]
+  },
+  {
+   "type": "cover",
+   "v0": 27.6,
+   "v1": 27.8,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_stat.mp4",
+     "ss": 6.604
+    }
+   ]
+  },
+  {
+   "type": "keep",
+   "v0": 27.8,
+   "v1": 36.62
+  },
+  {
+   "type": "cover",
+   "v0": 36.62,
+   "v1": 43.4,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_man_sailboat_sunflare_8917077.mp4",
+     "ss": 1.0,
+     "len": 2.9
+    },
+    {
+     "file": "footage/px_boy_bat_golden_5101881.mp4",
+     "ss": 1.0,
+     "len": 1.7
+    },
+    {
+     "file": "footage/px_baseballs_gloves_macro_5182643.mp4",
+     "ss": 1.0
+    }
+   ]
+  },
+  {
+   "type": "keep",
+   "v0": 43.4,
+   "v1": 49.4,
+   "pause_after": 0.03
+  },
+  {
+   "type": "cover",
+   "v0": 55.1,
+   "v1": 60.95,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_boy_pitch_golden_5101877.mp4",
+     "ss": 1.0,
+     "len": 2.5
+    },
+    {
+     "file": "footage/px_granddad_boy_walk_back_7844320.mp4",
+     "ss": 1.0
+    }
+   ]
+  },
+  {
+   "type": "cover",
+   "v0": 60.95,
+   "v1": 63.5,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_station_concourse_walk_7252144.mp4",
+     "ss": 2.5
+    }
+   ]
+  },
+  {
+   "type": "keep",
+   "v0": 63.5,
+   "v1": 65.9
+  },
+  {
+   "type": "cover",
+   "v0": 65.9,
+   "v1": 69.15,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_empty_bench_golden_15232585.mp4",
+     "ss": 1.0
+    }
+   ]
+  },
+  {
+   "type": "keep",
+   "v0": 69.15,
+   "v1": 71.2
+  },
+  {
+   "type": "cover",
+   "v0": 71.2,
+   "v1": 75.25,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/px_station_platform_walk_7251012.mp4",
+     "ss": 1.5,
+     "len": 1.75
+    },
+    {
+     "file": "footage/px_granddad_boy_sit_water_8918275.mp4",
+     "ss": 1.0
+    }
+   ]
+  },
+  {
+   "type": "gap",
+   "dur": 1.45,
+   "shots": [
+    {
+     "file": "footage/px_granddad_boy_foreheads_8925162.mp4",
+     "ss": 4.2
+    }
+   ]
+  },
+  {
+   "type": "cover",
+   "v0": 84.55,
+   "v1": 90.49,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/n01_lockup.mp4",
+     "ss": 0
+    }
+   ]
+  },
+  {
+   "type": "cover",
+   "v0": 90.49,
+   "v1": 96.75,
+   "captions": true,
+   "pause_after": 0.52,
+   "shots": [
+    {
+     "file": "broll/f2_crowd_6620254.mp4",
+     "ss": 3,
+     "len": 3.3
+    },
+    {
+     "file": "footage/px_granddad_boy_fishing_8918146.mp4",
+     "ss": 2.0
+    }
+   ]
+  },
+  {
+   "type": "cover",
+   "v0": 96.75,
+   "v1": 103.85,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/lla_dna_helix_blue_34.mp4",
+     "ss": 1.0,
+     "len": 1.45
+    },
+    {
+     "file": "footage/lla_cells_teal_a137.mp4",
+     "ss": 1.0,
+     "len": 1.45
+    },
+    {
+     "file": "footage/lla_berries_topdown_29.mp4",
+     "ss": 1.0,
+     "len": 0.85
+    },
+    {
+     "file": "footage/lla_trx_couple_mountain_6.mp4",
+     "ss": 2.0,
+     "len": 0.75
+    },
+    {
+     "file": "broll/px_sleep_7556216.mp4",
+     "ss": 1,
+     "len": 0.75
+    },
+    {
+     "file": "footage/lla_jogger_silver_lowangle_49.mp4",
+     "ss": 2.0,
+     "len": 0.6
+    },
+    {
+     "file": "broll/f2_dinner_wide_6185236.mp4",
+     "ss": 1
+    }
+   ]
+  },
+  {
+   "type": "gap",
+   "dur": 1.955,
+   "shots": [
+    {
+     "file": "footage/px_granddad_boy_walk_front_7844319.mp4",
+     "ss": 2.0
+    }
+   ]
+  },
+  {
+   "type": "gap",
+   "dur": 3.35,
+   "shots": [
+    {
+     "file": "cards/out/n01_climax.mp4",
+     "ss": 0
+    }
+   ]
+  },
+  {
+   "type": "keep",
+   "v0": 127.0,
+   "v1": 137.78
+  },
+  {
+   "type": "gap",
+   "dur": 5.0,
+   "shots": [
+    {
+     "file": "cards/out/n01_end.mp4",
+     "ss": 0
+    }
+   ]
+  }
+ ],
+ "music": {
+  "first_note_at_segment": 1,
+  "segs": [
+   [
+    0.18,
+    59.864
+   ],
+   [
+    77.203,
+    93.568
+   ],
+   [
+    118.584,
+    124.39
+   ]
+  ],
+  "preroll": true,
+  "end_hit": true
+ },
+ "mix": {
+  "under": -14.0
+ }
+}

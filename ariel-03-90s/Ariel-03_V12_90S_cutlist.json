@@ -1,0 +1,449 @@
+{
+ "film": "Ariel-03",
+ "duration": 88.63333333333334,
+ "k": 1.05,
+ "segments": [
+  {
+   "type": "keep",
+   "v0": 2.2,
+   "v1": 3.85,
+   "n0": 0.0,
+   "n1p": 1.5714285714285712
+  },
+  {
+   "type": "cover",
+   "v0": 4.5,
+   "v1": 8.1,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/keys_8320980.mp4",
+     "ss": 0.2
+    }
+   ],
+   "n0": 1.5714285714285712,
+   "n1p": 4.999999999999999
+  },
+  {
+   "type": "cover",
+   "v0": 8.5,
+   "v1": 11.15,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/wake_9642250.mp4",
+     "ss": 9.0
+    }
+   ],
+   "n0": 4.999999999999999,
+   "n1p": 7.523809523809524
+  },
+  {
+   "type": "cover",
+   "v0": 11.3,
+   "v1": 15.1,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/plane_13371669.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 7.523809523809524,
+   "n1p": 11.142857142857142
+  },
+  {
+   "type": "cover",
+   "v0": 15.42,
+   "v1": 17.45,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/alarm_6963821.mp4",
+     "ss": 2.0,
+     "len": 0.97
+    },
+    {
+     "file": "footage/a03/paper3_8545836.mp4",
+     "ss": 2.5
+    }
+   ],
+   "n0": 11.142857142857142,
+   "n1p": 13.076190476190476
+  },
+  {
+   "type": "keep",
+   "v0": 17.6,
+   "v1": 21.4,
+   "n0": 13.076190476190476,
+   "n1p": 16.695238095238093
+  },
+  {
+   "type": "cover",
+   "v0": 21.4,
+   "v1": 23.2,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/door_5867583.mp4",
+     "ss": 4.6
+    }
+   ],
+   "n0": 16.695238095238093,
+   "n1p": 19.609523809523807
+  },
+  {
+   "type": "keep",
+   "v0": 24.15,
+   "v1": 27.75,
+   "n0": 19.609523809523807,
+   "n1p": 23.038095238095238
+  },
+  {
+   "type": "cover",
+   "v0": 27.92,
+   "v1": 31.4,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/lla_cells_teal_a137.mp4",
+     "ss": 1.0,
+     "len": 1.65
+    },
+    {
+     "file": "footage/lla_jogger_silver_lowangle_49.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 23.038095238095238,
+   "n1p": 26.352380952380948
+  },
+  {
+   "type": "cover",
+   "v0": 31.4,
+   "v1": 35.6,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/ariel03_stat.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 26.352380952380948,
+   "n1p": 30.35238095238095
+  },
+  {
+   "type": "keep",
+   "v0": 45.8,
+   "v1": 50.85,
+   "n0": 30.35238095238095,
+   "n1p": 35.161904761904765
+  },
+  {
+   "type": "cover",
+   "v0": 51.5,
+   "v1": 57.22,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/coffee_6380996.mp4",
+     "ss": 1.0,
+     "len": 2.7
+    },
+    {
+     "file": "footage/a03/mugs_7688039.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 35.161904761904765,
+   "n1p": 40.60952380952381
+  },
+  {
+   "type": "keep",
+   "v0": 57.3,
+   "v1": 62.7,
+   "n0": 40.60952380952381,
+   "n1p": 45.75238095238095
+  },
+  {
+   "type": "cover",
+   "v0": 63.1,
+   "v1": 65.1,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/pottery_5564613.mp4",
+     "ss": 2.5
+    }
+   ],
+   "n0": 45.75238095238095,
+   "n1p": 47.77714285714285
+  },
+  {
+   "type": "gap",
+   "dur": 3.1,
+   "shots": [
+    {
+     "file": "cards/out/ariel03_instructor.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 47.77714285714285,
+   "n1p": 50.87714285714285
+  },
+  {
+   "type": "cover",
+   "v0": 83.3,
+   "v1": 87.45,
+   "captions": false,
+   "shots": [
+    {
+     "file": "cards/out/ariel03_lockup.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 50.87714285714285,
+   "n1p": 54.829523809523806
+  },
+  {
+   "type": "cover",
+   "v0": 87.45,
+   "v1": 91.85,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/lla_dna_helix_blue_34.mp4",
+     "ss": 1.0,
+     "len": 1.28
+    },
+    {
+     "file": "footage/lla_glucose_sensor_arm_23.mp4",
+     "ss": 6.4,
+     "len": 1.28
+    },
+    {
+     "file": "footage/lla_berries_topdown_29.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 54.829523809523806,
+   "n1p": 59.01999999999999
+  },
+  {
+   "type": "gap",
+   "dur": 1.93,
+   "shots": [
+    {
+     "file": "footage/lla_trx_couple_mountain_6.mp4",
+     "ss": 1.5,
+     "len": 0.64
+    },
+    {
+     "file": "footage/lla_woman_stretch_studio_27.mp4",
+     "ss": 2.0,
+     "len": 0.64
+    },
+    {
+     "file": "footage/lla_green_blender_topdown_8.mp4",
+     "ss": 1.5
+    }
+   ],
+   "n0": 59.01999999999999,
+   "n1p": 60.94999999999999
+  },
+  {
+   "type": "cover",
+   "v0": 92.2,
+   "v1": 99.75,
+   "captions": true,
+   "shots": [
+    {
+     "file": "footage/a03/mugs_7688039.mp4",
+     "ss": 6.0,
+     "len": 2.57,
+     "zoom": 1.09,
+     "zx": 1.0,
+     "zy": 0.5
+    },
+    {
+     "file": "footage/raw/px_8644127.mp4",
+     "ss": 9.3,
+     "len": 2.57
+    },
+    {
+     "file": "footage/a03/therapist2_8428209.mp4",
+     "ss": 1.0
+    }
+   ],
+   "n0": 60.94999999999999,
+   "n1p": 69.89047619047618
+  },
+  {
+   "type": "gap",
+   "dur": 4.107,
+   "shots": [
+    {
+     "file": "cards/out/ariel03_instructor.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 69.89047619047618,
+   "n1p": 73.99747619047618
+  },
+  {
+   "type": "keep",
+   "v0": 107.82,
+   "v1": 111.6,
+   "n0": 73.99747619047618,
+   "n1p": 78.29747619047617
+  },
+  {
+   "type": "keep",
+   "v0": 111.75,
+   "v1": 114.85,
+   "n0": 78.29747619047617,
+   "n1p": 81.49985714285712
+  },
+  {
+   "type": "gap",
+   "dur": 1.93,
+   "shots": [
+    {
+     "file": "footage/a03/walkhome_5418113.mp4",
+     "ss": 12.0
+    }
+   ],
+   "n0": 81.49985714285712,
+   "n1p": 83.42985714285713
+  },
+  {
+   "type": "gap",
+   "dur": 5.2,
+   "shots": [
+    {
+     "file": "cards/out/ariel03_end.mp4",
+     "ss": 0
+    }
+   ],
+   "n0": 83.42985714285713,
+   "n1p": 88.62985714285713
+  }
+ ],
+ "music": {
+  "first_note_at_segment": 1,
+  "segs": [
+   [
+    0.18,
+    59.864
+   ],
+   [
+    77.203,
+    93.568
+   ],
+   [
+    118.584,
+    124.39
+   ]
+  ],
+  "preroll": true,
+  "end_hit": true
+ },
+ "audio": {
+  "speech_rms_db": -24.3630313873291,
+  "music_base_gain_db": -9.363029479980469,
+  "gain_min": -25.428365569924267,
+  "gain_max": -5.363029479980469,
+  "lufs": -23.0,
+  "true_peak": -7.9,
+  "lra": 5.7,
+  "first_note": 1.5714285714285712,
+  "end_hit": 83.42642857142856
+ },
+ "sources": [
+  {
+   "fact": "6,985 US adults over 50 (Health and Retirement Study): stronger purpose in life associated with lower all-cause mortality",
+   "source": "Alimujiang A et al., JAMA Network Open 2019;2(5):e194270",
+   "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2734064"
+  },
+  {
+   "file": "footage/a03/alarm_6963821.mp4",
+   "url": "https://www.pexels.com/video/6963821/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/coffee_6380996.mp4",
+   "url": "https://www.pexels.com/video/6380996/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/door_5867583.mp4",
+   "url": "https://www.pexels.com/video/5867583/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/keys_8320980.mp4",
+   "url": "https://www.pexels.com/video/8320980/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/mugs_7688039.mp4",
+   "url": "https://www.pexels.com/video/7688039/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/paper3_8545836.mp4",
+   "url": "https://www.pexels.com/video/8545836/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/paper_7597874.mp4",
+   "url": "https://www.pexels.com/video/7597874/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/plane_13371669.mp4",
+   "url": "https://www.pexels.com/video/13371669/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/pottery_5564613.mp4",
+   "url": "https://www.pexels.com/video/5564613/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/therapist2_8428209.mp4",
+   "url": "https://www.pexels.com/video/8428209/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/wake_9642250.mp4",
+   "url": "https://www.pexels.com/video/9642250/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/walkhome_5418113.mp4",
+   "url": "https://www.pexels.com/video/5418113/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/a03/window_8090351.mp4",
+   "url": "https://www.pexels.com/video/8090351/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  },
+  {
+   "file": "footage/lla_*.mp4",
+   "url": "LLA brand library",
+   "licence": "LLA owned"
+  },
+  {
+   "file": "music: Footprints (Ardie Son)",
+   "url": "Artlist",
+   "licence": "Artlist licence (per kit/README)"
+  },
+  {
+   "file": "footage/raw/px_8644127.mp4",
+   "url": "https://www.pexels.com/video/8644127/",
+   "licence": "Pexels License https://www.pexels.com/license/"
+  }
+ ]
+}

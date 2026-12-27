@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #00010A; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Playfair Display", serif; color: #fff;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; font-variant-numeric: lining-nums proportional-nums; }
+#card { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+#bg { background: radial-gradient(ellipse 78% 82% at 50% 50%, #000B22 0%, #00081A 45%, #00010A 100%); }
+#bg.royal { background: radial-gradient(ellipse 72% 84% at 50% 40%, #2F60B6 0%, #1D4792 26%, #112E68 55%, #081A44 80%, #05122F 100%); }
+#glow { background: radial-gradient(ellipse 52% 40% at 50% 50%, rgba(26, 86, 235, 0.30) 0%, rgba(20, 64, 190, 0.12) 45%, rgba(0, 0, 0, 0) 72%); }
+#bloom { background: radial-gradient(ellipse 60% 46% at 50% 50%, rgba(150, 195, 255, 0.50) 0%, rgba(60, 120, 255, 0.24) 38%, rgba(0, 0, 0, 0) 72%); opacity: 0; }
+#streak { position: absolute; left: 160px; right: 160px; height: 6px; top: 50%; opacity: 0;
+  background: linear-gradient(90deg, rgba(163,202,253,0) 0%, rgba(210,230,255,0.95) 50%, rgba(163,202,253,0) 100%); filter: blur(2px); }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.l1, .l2, .l3 { white-space: nowrap; letter-spacing: -0.01em; }
+.l1 { color: #FFFFFF; font-weight: 400; font-style: normal; text-shadow: 0 0 70px rgba(70, 130, 255, 0.38); }
+.l2 { color: #A3CAFD; font-weight: 400; font-style: italic; text-shadow: 0 0 70px rgba(50, 110, 255, 0.45); }
+.rule { height: 2px; background: #7896C8; opacity: 0.55; }
+
+#stack { position: absolute; left: 0; right: 0; top: 96px; bottom: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#eyebrow { font-size: 36px; line-height: 1.2; letter-spacing: 0.34em; margin-right: -0.34em; text-transform: uppercase; color: #A3CAFD; font-weight: 500; white-space: nowrap; }
+#numrow { display: flex; align-items: baseline; justify-content: center; margin-top: 4px; }
+#numwrap { position: relative; display: inline-block; font-size: 380px; line-height: 0.98; letter-spacing: -0.02em; color: #fff; text-shadow: 0 0 90px rgba(80, 140, 255, 0.50); white-space: nowrap; }
+#numghost { visibility: hidden; }
+#num { position: absolute; right: 0; top: 0; white-space: nowrap; }
+#unit { font-size: 132px; line-height: 1; margin-left: 40px; font-style: italic; color: #A3CAFD; text-shadow: 0 0 70px rgba(50, 110, 255, 0.45); white-space: nowrap; }
+#rule { width: 340px; margin-top: 30px; margin-bottom: 30px; }
+#l2 { font-size: 92px; line-height: 1.18; }
+#l3 { font-size: 66px; line-height: 1.2; margin-top: 26px; color: #fff; text-shadow: 0 0 60px rgba(70, 130, 255, 0.35); }
+#source { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; font-size: 34px; line-height: 1.2; letter-spacing: 0.02em; color: #A3CAFD; opacity: 0.62; white-space: nowrap; }
+#glow { background: radial-gradient(ellipse 50% 42% at 50% 38%, rgba(26, 86, 235, 0.32) 0%, rgba(20, 64, 190, 0.12) 45%, rgba(0, 0, 0, 0) 72%); }
+#bloom { background: radial-gradient(ellipse 58% 46% at 50% 36%, rgba(150, 195, 255, 0.46) 0%, rgba(60, 120, 255, 0.22) 38%, rgba(0, 0, 0, 0) 72%); }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="0.88" data-width="1920" data-height="1080" data-fps="25">
+<div id="card" class="clip" data-start="0" data-duration="0.88" data-track-index="0">
+<div id="bg" class="layer"></div>
+<div id="glow" class="layer"></div>
+<div id="bloom" class="layer"></div>
+<div id="stack">
+<div id="eyebrow"></div>
+<div id="numrow"><span id="numwrap"><span id="numghost">6,985</span><span id="num">6,985</span></span><span id="unit">adults</span></div>
+<div id="rule" class="rule"></div>
+<div id="l2" class="l2">More purpose, lower mortality.</div>
+<div id="l3" class="l3"></div>
+</div>
+<div id="source"></div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const D = 4.6;
+const P = {"number": "6,985", "unit": "adults", "l2": "More purpose, lower mortality.", "hit": 0.14};
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, d) { tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, ease: "power2.out" }, t); }
+function bloomAt(sel, hit, peak, rest, decay) {
+  const a = Math.min(0.14, hit);
+  tl.fromTo(sel, { opacity: 0 }, { opacity: peak, duration: a, ease: "power2.in" }, hit - a);
+  tl.to(sel, { opacity: rest, duration: decay, ease: "power2.out" }, hit);
+}
+
+const hit = 0.14, l3at = 2.3, FINAL = "6,985", DEC = 0, NUMERIC = false;
+const cd = Math.min(0.6, hit), t0 = hit - cd;
+const numEl = document.getElementById("num");
+const o = { _v: 0, get v() { return this._v; }, set v(x) { this._v = x; numEl.textContent = (x >= parseFloat(FINAL) - 1e-6) ? FINAL : x.toFixed(DEC); } };
+numEl.textContent = (0).toFixed(DEC);
+tl.fromTo("#eyebrow", { opacity: 0 }, { opacity: 1, duration: Math.min(0.3, cd), ease: "power1.out" }, t0);
+tl.fromTo("#numwrap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: Math.min(0.35, cd), ease: "power2.out" }, t0);
+if (NUMERIC) { tl.fromTo(o, { v: 0 }, { v: parseFloat(FINAL), duration: cd, ease: "power2.out" }, t0); } else { numEl.textContent = FINAL; }
+const ud = Math.min(0.3, cd);
+tl.fromTo("#unit", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: ud, ease: "power2.out" }, hit - ud);
+bloomAt("#bloom", hit, 1, 0, 0.64);
+tl.fromTo("#rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.55, duration: 0.3, ease: "power2.out" }, hit + 0.02);
+rise("#l2", hit + 0.1, 0.35);
+tl.fromTo("#source", { opacity: 0 }, { opacity: 0.62, duration: 0.3, ease: "power1.out" }, hit + 0.3);
+rise("#l3", l3at, 0.35);
+
+tl.set({}, {}, D);
+// Hold compression: TIMES lists the real time of every unique frame; static holds are rendered once and repeated by render_card.sh.
+const TIMES = [0.0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84];
+let main = tl;
+if (TIMES) {
+  const remap = { _k: 0, get k() { return this._k; }, set k(x) { this._k = x; tl.time(TIMES[Math.max(0, Math.min(TIMES.length - 1, Math.round(x)))], false); } };
+  main = gsap.timeline({ paused: true });
+  main.fromTo(remap, { k: 0 }, { k: TIMES.length - 1, duration: (TIMES.length - 1) / 25, ease: "none" }, 0);
+  main.set({}, {}, TIMES.length / 25);
+}
+window.__timelines["main"] = main;
+main.seek(0);
+</script>
+</body>
+</html>

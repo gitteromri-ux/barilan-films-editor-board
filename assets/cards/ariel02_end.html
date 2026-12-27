@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #00010A; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Playfair Display", serif; color: #fff;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; font-variant-numeric: lining-nums proportional-nums; }
+#card { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+#bg { background: radial-gradient(ellipse 78% 82% at 50% 50%, #000B22 0%, #00081A 45%, #00010A 100%); }
+#bg.royal { background: radial-gradient(ellipse 72% 84% at 50% 40%, #2F60B6 0%, #1D4792 26%, #112E68 55%, #081A44 80%, #05122F 100%); }
+#glow { background: radial-gradient(ellipse 52% 40% at 50% 50%, rgba(26, 86, 235, 0.30) 0%, rgba(20, 64, 190, 0.12) 45%, rgba(0, 0, 0, 0) 72%); }
+#bloom { background: radial-gradient(ellipse 60% 46% at 50% 50%, rgba(150, 195, 255, 0.50) 0%, rgba(60, 120, 255, 0.24) 38%, rgba(0, 0, 0, 0) 72%); opacity: 0; }
+#streak { position: absolute; left: 160px; right: 160px; height: 6px; top: 50%; opacity: 0;
+  background: linear-gradient(90deg, rgba(163,202,253,0) 0%, rgba(210,230,255,0.95) 50%, rgba(163,202,253,0) 100%); filter: blur(2px); }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.l1, .l2, .l3 { white-space: nowrap; letter-spacing: -0.01em; }
+.l1 { color: #FFFFFF; font-weight: 400; font-style: normal; text-shadow: 0 0 70px rgba(70, 130, 255, 0.38); }
+.l2 { color: #A3CAFD; font-weight: 400; font-style: italic; text-shadow: 0 0 70px rgba(50, 110, 255, 0.45); }
+.rule { height: 2px; background: #7896C8; opacity: 0.55; }
+
+#frame { position: absolute; inset: 44px; border: 1.5px solid rgba(163, 202, 253, 0.20); }
+.tick { position: absolute; width: 40px; height: 40px; border: 0 solid rgba(190, 220, 255, 0.85); }
+#tk1 { left: 44px; top: 44px; border-left-width: 2px; border-top-width: 2px; }
+#tk2 { right: 44px; top: 44px; border-right-width: 2px; border-top-width: 2px; }
+#tk3 { left: 44px; bottom: 44px; border-left-width: 2px; border-bottom-width: 2px; }
+#tk4 { right: 44px; bottom: 44px; border-right-width: 2px; border-bottom-width: 2px; }
+#stack { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#logos { display: flex; align-items: flex-start; justify-content: center; height: 272.15px; margin-bottom: 20px; }
+#lla { width: 600.00px; height: 272.15px; display: block; }
+#vrule { width: 2px; height: 150px; background: #A3CAFD; opacity: 0.5; margin: 21px 56px 0 48px; }
+#biu { width: 377.41px; height: 140.00px; display: block; margin-top: 26px; }
+#l1, #l2 { font-size: 128px; line-height: 1.1; }
+#l1 { text-shadow: 0 0 60px rgba(10, 30, 90, 0.55); }
+#l2 { text-shadow: 0 0 60px rgba(10, 30, 90, 0.55); padding-bottom: 8px; }
+#btnwrap { position: relative; margin-top: 34px; }
+#btnglow { position: absolute; inset: -6px; border-radius: 80px; background: rgba(170, 210, 255, 0.95); filter: blur(26px); opacity: 0.35; }
+#btn { position: relative; height: 98px; padding: 0 64px; border-radius: 80px; background: #FFFFFF; color: #0A2A66; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; font-weight: 700; letter-spacing: 0.15em; text-indent: 0.15em; white-space: nowrap; }
+#note { margin-top: 30px; font-size: 38px; line-height: 1.2; color: #EAF2FF; white-space: nowrap; letter-spacing: 0.01em; }
+#glow { background: radial-gradient(ellipse 46% 34% at 50% 26%, rgba(120, 175, 255, 0.34) 0%, rgba(60, 120, 255, 0.12) 50%, rgba(0, 0, 0, 0) 75%); }
+#bloom { background: radial-gradient(ellipse 58% 44% at 50% 26%, rgba(215, 232, 255, 0.78) 0%, rgba(120, 175, 255, 0.34) 36%, rgba(0, 0, 0, 0) 72%); }
+#sweep { position: absolute; left: 50%; top: -40%; width: 560px; height: 180%; margin-left: -280px; opacity: 0;
+  background: linear-gradient(90deg, rgba(200, 225, 255, 0) 0%, rgba(215, 232, 255, 0.42) 50%, rgba(200, 225, 255, 0) 100%); }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1.84" data-width="1920" data-height="1080" data-fps="25">
+<div id="card" class="clip" data-start="0" data-duration="1.84" data-track-index="0">
+<div id="bg" class="layer royal"></div>
+<div id="glow" class="layer"></div>
+<div id="bloom" class="layer"></div>
+<div id="sweep"></div>
+<div id="frame"></div>
+<div id="tk1" class="tick"></div><div id="tk2" class="tick"></div><div id="tk3" class="tick"></div><div id="tk4" class="tick"></div>
+<div id="stack">
+<div id="logos">
+<img id="lla" src="assets/lla-logo-2x.png" alt="Longevity Life Academy" />
+<div id="vrule"></div>
+<img id="biu" src="assets/biu-logo-white.png" alt="Bar-Ilan University" />
+</div>
+<div id="l1" class="l1">Become a</div>
+<div id="l2" class="l2">Longevity Instructor.</div>
+<div id="btnwrap"><div id="btnglow"></div><div id="btn">REQUEST PROGRAM INFORMATION</div></div>
+<div id="note">Proposed professional certificate with Bar-Ilan</div>
+</div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const D = 5;
+const P = {"l1": "Become a", "l2": "Longevity Instructor.", "cta": "REQUEST PROGRAM INFORMATION", "note": "Proposed professional certificate with Bar-Ilan", "hit": 0.12};
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, d) { tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, ease: "power2.out" }, t); }
+function bloomAt(sel, hit, peak, rest, decay) {
+  const a = Math.min(0.14, hit);
+  tl.fromTo(sel, { opacity: 0 }, { opacity: peak, duration: a, ease: "power2.in" }, hit - a);
+  tl.to(sel, { opacity: rest, duration: decay, ease: "power2.out" }, hit);
+}
+
+const hit = 0.12;
+const e = Math.min(0.4, hit);
+gsap.set("#sweep", { rotation: 20 });
+tl.fromTo("#sweep", { x: -1300, opacity: 0 }, { x: -120, opacity: 1, duration: Math.max(e, 0.12), ease: "power1.in" }, Math.max(0, hit - e));
+tl.to("#sweep", { x: 1500, opacity: 0, duration: 0.55, ease: "power1.out" }, hit);
+tl.fromTo("#logos", { opacity: 0, scale: 0.93 }, { opacity: 1, scale: 1, duration: e, ease: "power3.out" }, hit - e);
+bloomAt("#bloom", hit, 1, 0.16, 0.8);
+tl.fromTo(".tick", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, hit);
+tl.fromTo("#frame", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, hit);
+rise("#l1", hit + 0.08, 0.32);
+rise("#l2", hit + 0.24, 0.32);
+rise("#btnwrap", hit + 0.40, 0.30);
+tl.fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, hit + 0.5);
+tl.to("#btnglow", { opacity: 1, scale: 1.06, duration: 0.32, ease: "sine.inOut" }, hit + 0.8);
+tl.to("#btnglow", { opacity: 0.35, scale: 1, duration: 0.48, ease: "sine.inOut" }, hit + 1.12);
+
+tl.set({}, {}, D);
+// Hold compression: TIMES lists the real time of every unique frame; static holds are rendered once and repeated by render_card.sh.
+const TIMES = [0.0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 0.72, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1.0, 1.04, 1.08, 1.12, 1.16, 1.2, 1.24, 1.28, 1.32, 1.36, 1.4, 1.44, 1.48, 1.52, 1.56, 1.6, 1.64, 1.68, 1.72, 1.76, 1.8];
+let main = tl;
+if (TIMES) {
+  const remap = { _k: 0, get k() { return this._k; }, set k(x) { this._k = x; tl.time(TIMES[Math.max(0, Math.min(TIMES.length - 1, Math.round(x)))], false); } };
+  main = gsap.timeline({ paused: true });
+  main.fromTo(remap, { k: 0 }, { k: TIMES.length - 1, duration: (TIMES.length - 1) / 25, ease: "none" }, 0);
+  main.set({}, {}, TIMES.length / 25);
+}
+window.__timelines["main"] = main;
+main.seek(0);
+</script>
+</body>
+</html>

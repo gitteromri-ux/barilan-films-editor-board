@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #00010A; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Playfair Display", serif; color: #fff;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; font-variant-numeric: lining-nums proportional-nums; }
+#card { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+#bg { background: radial-gradient(ellipse 78% 82% at 50% 50%, #000B22 0%, #00081A 45%, #00010A 100%); }
+#bg.royal { background: radial-gradient(ellipse 74% 88% at 50% 34%, #2A5AB2 0%, #1A438E 26%, #0F2C66 54%, #071A44 80%, #040F2A 100%); }
+#glow { background: radial-gradient(ellipse 52% 40% at 50% 50%, rgba(26, 86, 235, 0.30) 0%, rgba(20, 64, 190, 0.12) 45%, rgba(0, 0, 0, 0) 72%); }
+#bloom { background: radial-gradient(ellipse 60% 46% at 50% 50%, rgba(150, 195, 255, 0.50) 0%, rgba(60, 120, 255, 0.24) 38%, rgba(0, 0, 0, 0) 72%); opacity: 0; }
+#streak { position: absolute; left: 160px; right: 160px; height: 6px; top: 50%; opacity: 0;
+  background: linear-gradient(90deg, rgba(163,202,253,0) 0%, rgba(210,230,255,0.95) 50%, rgba(163,202,253,0) 100%); filter: blur(2px); }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.l1, .l2, .l3 { white-space: nowrap; letter-spacing: -0.01em; }
+.l1 { color: #FFFFFF; font-weight: 400; font-style: normal; text-shadow: 0 0 70px rgba(70, 130, 255, 0.38); }
+.l2 { color: #A3CAFD; font-weight: 400; font-style: italic; text-shadow: 0 0 70px rgba(50, 110, 255, 0.45); }
+.rule { height: 2px; background: #7896C8; opacity: 0.55; }
+
+#stack { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#logos { display: flex; align-items: center; justify-content: center; height: 231.00px; margin-bottom: 70px; }
+#lla { width: 720.00px; height: 231.00px; display: block; }
+#vrule { width: 2px; height: 196px; background: #7896C8; opacity: 0.55; margin: 0 66px; }
+#biu { width: 479.85px; height: 178.00px; display: block; }
+#l1 { font-size: 120px; line-height: 1.16; letter-spacing: -0.02em; }
+#l2 { font-size: 68px; line-height: 1.2; margin-top: 18px; }
+#glow { background: radial-gradient(ellipse 54% 44% at 50% 46%, rgba(26, 86, 235, 0.32) 0%, rgba(20, 64, 190, 0.12) 45%, rgba(0, 0, 0, 0) 72%); }
+#bloom { background: radial-gradient(ellipse 62% 40% at 50% 33%, rgba(150, 195, 255, 0.50) 0%, rgba(60, 120, 255, 0.24) 38%, rgba(0, 0, 0, 0) 72%); }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1920" data-height="1080" data-fps="25">
+<div id="card" class="clip" data-start="0" data-duration="2" data-track-index="0">
+<div id="bg" class="layer"></div>
+<div id="glow" class="layer"></div>
+<div id="bloom" class="layer"></div>
+<div id="stack">
+<div id="logos">
+<img id="lla" src="assets/lla-logo.png" alt="Longevity Life Academy" />
+<div id="vrule"></div>
+<img id="biu" src="assets/biu-logo-white.png" alt="Bar-Ilan University" />
+</div>
+<div id="l1" class="l1">Become a Longevity Instructor.</div>
+<div id="l2" class="l2">Proposed professional certificate</div>
+</div>
+</div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const D = 6.4;
+const P = {"l1": "Become a Longevity Instructor.", "l2": "Proposed professional certificate", "logo2_at": 4.0, "hit": 4.7};
+const tl = gsap.timeline({ paused: true });
+function rise(sel, t, d) { tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: d, ease: "power2.out" }, t); }
+function bloomAt(sel, hit, peak, rest, decay) {
+  const a = Math.min(0.14, hit);
+  tl.fromTo(sel, { opacity: 0 }, { opacity: peak, duration: a, ease: "power2.in" }, hit - a);
+  tl.to(sel, { opacity: rest, duration: decay, ease: "power2.out" }, hit);
+}
+
+const hit = 4.7, at2 = 4.0, th = 0.6, OFF = 306.9255663430421;
+const s = Math.min(1, th / 0.55), d = 0.35 * s;
+tl.fromTo("#lla", { opacity: 0, x: OFF }, { opacity: 1, x: OFF, duration: Math.min(0.3, th), ease: "power1.out" }, 0);
+rise("#l1", th - 0.55 * s, d);
+rise("#l2", th - 0.35 * s, d);
+const dj = Math.max(0.08, hit - at2);
+tl.to("#lla", { x: 0, duration: dj, ease: "power3.inOut" }, hit - dj);
+tl.fromTo("#vrule", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 0.55, duration: dj * 0.6, ease: "power2.out" }, hit - dj * 0.6);
+tl.fromTo("#biu", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: dj * 0.7, ease: "power3.out" }, hit - dj * 0.7);
+bloomAt("#bloom", hit, 1, 0.12, 0.48);
+
+tl.set({}, {}, D);
+// Hold compression: TIMES lists the real time of every unique frame; static holds are rendered once and repeated by render_card.sh.
+const TIMES = [0.0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.64, 0.68, 4.0, 4.04, 4.08, 4.12, 4.16, 4.2, 4.24, 4.28, 4.32, 4.36, 4.4, 4.44, 4.48, 4.52, 4.56, 4.6, 4.64, 4.68, 4.72, 4.76, 4.8, 4.84, 4.88, 4.92, 4.96, 5.0, 5.04, 5.08, 5.12, 5.16, 5.2, 5.24];
+let main = tl;
+if (TIMES) {
+  const remap = { _k: 0, get k() { return this._k; }, set k(x) { this._k = x; tl.time(TIMES[Math.max(0, Math.min(TIMES.length - 1, Math.round(x)))], false); } };
+  main = gsap.timeline({ paused: true });
+  main.fromTo(remap, { k: 0 }, { k: TIMES.length - 1, duration: (TIMES.length - 1) / 25, ease: "none" }, 0);
+  main.set({}, {}, TIMES.length / 25);
+}
+window.__timelines["main"] = main;
+main.seek(0);
+// still preview only: index.html?rt=<real seconds> shows that moment (not used by the renderer)
+try { const rt = new URLSearchParams(location.search).get("rt"); if (rt !== null) tl.time(parseFloat(rt), false); } catch (e) {}
+</script>
+</body>
+</html>
